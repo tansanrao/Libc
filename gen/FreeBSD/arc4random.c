@@ -53,7 +53,40 @@ __FBSDID("$FreeBSD: src/lib/libc/gen/arc4random.c,v 1.25 2008/09/09 09:46:36 ach
 #include "string.h"
 #include "libc_private.h"
 
-#if defined(__APPLE__) && !defined(VARIANT_STATIC) && !defined(LIBC_NO_CORECRYPTO)
+#if defined(LIBC_NO_CORECRYPTO)
+/* Standalone userspace delegates to the seeded kernel PRNG. No cached user
+ * stream survives fork, and no legacy RC4 or service dependency is needed. */
+#include <stdlib.h>
+#include <errno.h>
+void arc4random_buf(void *buffer, size_t size)
+{
+    unsigned char *out = buffer;
+    while (size) {
+        size_t count = size > 256 ? 256 : size;
+        if (getentropy(out, count)) abort();
+        out += count;
+        size -= count;
+    }
+}
+uint32_t arc4random(void)
+{
+    uint32_t value;
+    arc4random_buf(&value, sizeof(value));
+    return value;
+}
+uint32_t arc4random_uniform(uint32_t bound)
+{
+    if (bound < 2) return 0;
+    uint32_t minimum = (uint32_t)(0U - bound) % bound;
+    uint32_t value;
+    do { value = arc4random(); } while (value < minimum);
+    return value % bound;
+}
+void arc4random_stir(void) {}
+void arc4random_addrandom(__unused u_char *data, __unused int size) {}
+__private_extern__ void _arc4_fork_child(void) {}
+
+#elif defined(__APPLE__) && !defined(VARIANT_STATIC)
 #include <corecrypto/ccrng.h>
 
 static struct ccrng_state *rng;
