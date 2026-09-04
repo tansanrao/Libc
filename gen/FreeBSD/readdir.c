@@ -32,6 +32,7 @@
 #include "namespace.h"
 #include <sys/param.h>
 #include <dirent.h>
+#include <sys/dirent_private.h>
 #include <errno.h>
 #ifdef __APPLE__
 #include <stdlib.h>

@@ -32,7 +32,6 @@
 #include <string.h>
 #include <strings.h>
 #include <membership.h>
-#include <membershipPriv.h>
 #include <pwd.h>
 #include <grp.h>
 

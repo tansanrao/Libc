@@ -131,7 +131,8 @@ __hdtoa(double d, const char *xdigs, int ndigits, int *decpt, int *sign,
 	u.d = d;
 	*sign = u.bits.sign;
 
-	switch (f = fpclassify(d)) {
+	switch (f = __builtin_fpclassify(FP_NAN, FP_INFINITE, FP_NORMAL,
+	    FP_SUBNORMAL, FP_ZERO, d)) {
 	case FP_NORMAL:
 		*decpt = u.bits.exp - DBL_ADJ;
 		break;

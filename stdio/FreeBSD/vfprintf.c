@@ -35,7 +35,9 @@
 
 #include <TargetConditionals.h>
 #if !TARGET_OS_DRIVERKIT
+#if !defined(LIBC_NO_LIBTRACE)
 #define OS_CRASH_ENABLE_EXPERIMENTAL_LIBTRACE 1
+#endif
 #endif
 
 #if defined(LIBC_SCCS) && !defined(lint)

@@ -44,7 +44,7 @@ __FBSDID("$FreeBSD: src/lib/libc/gen/arc4random.c,v 1.25 2008/09/09 09:46:36 ach
 #include <pthread.h>
 
 #include <TargetConditionals.h>
-#if !TARGET_OS_DRIVERKIT
+#if !TARGET_OS_DRIVERKIT && !defined(VARIANT_STATIC) && !defined(LIBC_NO_LIBTRACE)
 #define OS_CRASH_ENABLE_EXPERIMENTAL_LIBTRACE 1
 #endif
 #include <os/assumes.h>
@@ -53,7 +53,7 @@ __FBSDID("$FreeBSD: src/lib/libc/gen/arc4random.c,v 1.25 2008/09/09 09:46:36 ach
 #include "string.h"
 #include "libc_private.h"
 
-#if defined(__APPLE__) && !defined(VARIANT_STATIC)
+#if defined(__APPLE__) && !defined(VARIANT_STATIC) && !defined(LIBC_NO_CORECRYPTO)
 #include <corecrypto/ccrng.h>
 
 static struct ccrng_state *rng;

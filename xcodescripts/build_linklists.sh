@@ -18,6 +18,8 @@ UNEXPORT_LIST="$DERIVED_FILES_DIR/unexport.list"
 
 rm -f "$NORMAL_LIST"
 rm -f "$DEBUG_LIST"
+rm -f "$NORMAL_LIST.libtool"
+rm -f "$DEBUG_LIST.libtool"
 rm -f "$INTERPOSABLE_LIST"
 rm -f "$UNEXPORT_LIST"
 

@@ -43,7 +43,7 @@ __FBSDID("$FreeBSD: src/lib/libc/stdlib/abort.c,v 1.11 2007/01/09 00:28:09 imp E
 #include <stddef.h>
 #include <unistd.h>
 #include <pthread.h>
-#include <pthread_workqueue.h>
+#include <pthread/workqueue_private.h>
 #include "un-namespace.h"
 
 #include "libc_private.h"

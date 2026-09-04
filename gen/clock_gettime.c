@@ -34,6 +34,7 @@
 #include <sys/sysctl.h>
 #include <mach/mach_error.h>
 #include <mach/mach_time.h>
+#include <mach/mach_time_private.h>
 #include <os/base_private.h>
 
 extern uint64_t __thread_selfusage(void);

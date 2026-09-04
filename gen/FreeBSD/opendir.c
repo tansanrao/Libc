@@ -37,6 +37,7 @@
 #endif /* __APPLE__ */
 
 #include <dirent.h>
+#include <sys/dirent_private.h>
 #include <errno.h>
 #include <fcntl.h>
 #ifdef __APPLE__

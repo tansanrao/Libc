@@ -42,6 +42,7 @@
 
 #if !TARGET_OS_DRIVERKIT
 #include <dlfcn.h>
+#if !defined(LIBC_NO_LIBTRACE)
 #include <os/debug_private.h>
 #include <os/log.h>
 #include <os/log_private.h>
@@ -50,6 +51,14 @@
 // debug_private.c
 extern void
 _os_debug_log_error_offset(char *msg, uint64_t offset);
+#else
+static void
+_os_debug_log_error_offset(char *msg, uint64_t offset)
+{
+	_simple_dprintf(STDERR_FILENO, "%s (caller 0x%llx)\n", msg,
+		(unsigned long long)offset);
+}
+#endif
 #else
 #define _os_debug_log_error_offset(...)
 // placeholder to disable usage of dlfcn.h
@@ -225,6 +234,9 @@ static inline void
 _os_crash_impl(const char *message)
 {
 	os_set_crash_message(message);
+#if defined(LIBC_NO_LIBTRACE)
+	_simple_dprintf(STDERR_FILENO, "libc: %s\n", message);
+#endif
 #if !TARGET_OS_DRIVERKIT
 	if (_os_crash_callback) {
 		_os_crash_callback(message);
@@ -232,7 +244,7 @@ _os_crash_impl(const char *message)
 #endif
 }
 
-#if !TARGET_OS_DRIVERKIT
+#if !TARGET_OS_DRIVERKIT && !defined(LIBC_NO_LIBTRACE)
 __attribute__((always_inline))
 static inline bool
 _os_crash_fmt_impl(os_log_pack_t pack, size_t pack_size)
@@ -351,7 +363,7 @@ void _os_crash(const char *message)
 	_os_crash_impl(message);
 }
 
-#if !TARGET_OS_DRIVERKIT
+#if !TARGET_OS_DRIVERKIT && !defined(LIBC_NO_LIBTRACE)
 void _os_crash_fmt(os_log_pack_t pack, size_t pack_size)
 {
 	_os_crash_fmt_impl(pack, pack_size);

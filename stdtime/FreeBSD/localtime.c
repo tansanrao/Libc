@@ -28,6 +28,10 @@ __FBSDID("$FreeBSD: head/contrib/tzcode/stdtime/localtime.c 289027 2015-10-08 11
 #include <time.h>
 #include <fcntl.h>
 #include <pthread.h>
+#if defined(LIBC_NO_NOTIFY)
+#undef NOTIFY_TZ
+#endif
+
 #ifdef NOTIFY_TZ
 //#define NOTIFY_TZ_DEBUG
 //#define NOTIFY_TZ_DEBUG_FILE	"/var/log/localtime.debug"
