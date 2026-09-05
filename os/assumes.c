@@ -164,7 +164,8 @@ _os_find_log_redirect_func(os_mach_header *hdr)
 {
 	os_redirect_t result = NULL;
 
-#if !TARGET_OS_DRIVERKIT
+/* Standalone LIBC_NO_LIBTRACE builds use the normal failure path. */
+#if !TARGET_OS_DRIVERKIT && !LIBC_NO_LIBTRACE
 	unsigned long size = 0;
 	uint8_t *data = getsectiondata(hdr, OS_ASSUMES_REDIRECT_SEG, OS_ASSUMES_REDIRECT_SECT, &size);
 	if (data && size >= sizeof(struct _os_redirect_assumes_s)) {
